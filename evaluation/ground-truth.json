@@ -1,0 +1,679 @@
+{
+  "dataset_stats": {
+    "total_documents_in_blob_upload": 80,
+    "players": 15,
+    "clubs": 8,
+    "agents": 5,
+    "squad_needs": 8,
+    "scouting_reports": 30,
+    "risks": 8,
+    "transfer_decisions": 12,
+    "principles": 3
+  },
+  "questions": {
+    "Q1": {
+      "question": "Which players scouted more than twice were rejected because of principle RP-02?",
+      "answer": [
+        "Lucas Moreau",
+        "Youssef Benali",
+        "Marek Kowalski"
+      ],
+      "near_miss_traps": [
+        "Rafael Delgado (rejected under RP-02, but only 1 report)",
+        "Sander Vermeulen (rejected, 2 reports, RP-03)",
+        "Mateo Alvarez (3 reports, approved)"
+      ]
+    },
+    "Q2": {
+      "question": "Which agent represents players we've targeted at three or more different clubs?",
+      "answer": [
+        "Apex Football Management"
+      ],
+      "agent_club_breakdown": {
+        "Apex Football Management": [
+          "Atletico Zaragoza",
+          "KV Oostende-Zuid",
+          "RC Valence",
+          "Vitoria Braga SC"
+        ],
+        "Meridian Sports Group": [
+          "RC Valence",
+          "SC Freiburg-Nord"
+        ],
+        "Kestrel Representation": [
+          "Cagliari Marina",
+          "KV Oostende-Zuid"
+        ],
+        "Solstice Athlete Advisory": [
+          "FC Utrecht-Stad",
+          "Vitoria Braga SC"
+        ],
+        "Henrik Lindholm": [
+          "SK Slavia Moravia"
+        ]
+      },
+      "near_miss_traps": [
+        "Meridian Sports Group (3 players, only 2 clubs)",
+        "Kestrel Representation (3 players, only 2 clubs)",
+        "Solstice Athlete Advisory (3 players, only 2 clubs)"
+      ]
+    },
+    "Q3": {
+      "question": "Which squad needs are still unfilled after the summer window?",
+      "answer": [
+        "PR-03",
+        "PR-05",
+        "PR-08"
+      ]
+    },
+    "Q4": {
+      "question": "Trace why we signed Mateo Alvarez: squad need, scouting reports, flagged risks, and the transfer decision with cited principles.",
+      "answer": {
+        "player": "Mateo Alvarez",
+        "club": "Vitoria Braga SC",
+        "agent": "Apex Football Management",
+        "squad_need": "PR-01",
+        "scouting_reports": [
+          "SCT-RW-001",
+          "SCT-RW-002",
+          "SCT-RW-003"
+        ],
+        "risk": "RSK-01",
+        "decision": "TDR-2027-001",
+        "outcome": "Approved",
+        "principles": [
+          "RP-03"
+        ]
+      }
+    },
+    "Q5": {
+      "question": "Which players had a flagged risk record and were still approved for signing?",
+      "answer": [
+        {
+          "player": "Mateo Alvarez",
+          "risk": "RSK-01",
+          "decision": "TDR-2027-001"
+        },
+        {
+          "player": "Kofi Mensah",
+          "risk": "RSK-06",
+          "decision": "TDR-2027-007"
+        }
+      ]
+    },
+    "Q6": {
+      "question": "Which clubs have more than one player that we evaluated, and who are they?",
+      "answer": {
+        "Vitoria Braga SC": [
+          "Mateo Alvarez",
+          "Diogo Ferraz"
+        ],
+        "RC Valence": [
+          "Lucas Moreau",
+          "Youssef Benali"
+        ],
+        "SC Freiburg-Nord": [
+          "Jonas Lindqvist",
+          "Nabil Haddad"
+        ],
+        "Cagliari Marina": [
+          "Dario Conti",
+          "Enzo Pellegrini"
+        ],
+        "KV Oostende-Zuid": [
+          "Sander Vermeulen",
+          "Luka Petrovic"
+        ],
+        "FC Utrecht-Stad": [
+          "Kofi Mensah",
+          "Bram van Dijk"
+        ],
+        "SK Slavia Moravia": [
+          "Marek Kowalski",
+          "Tomas Novak"
+        ]
+      }
+    }
+  },
+  "entities": {
+    "players": [
+      {
+        "name": "Mateo Alvarez",
+        "nickname": "El Rayo",
+        "age": 22,
+        "nat": "Spain",
+        "club": "Vitoria Braga SC",
+        "agent": "Apex Football Management",
+        "agent_rep": "Carlos Mendes",
+        "need": "PR-01",
+        "reports": [
+          "SCT-RW-001",
+          "SCT-RW-002",
+          "SCT-RW-003"
+        ],
+        "risk": "RSK-01",
+        "decision": "TDR-2027-001"
+      },
+      {
+        "name": "Lucas Moreau",
+        "nickname": "Lulu",
+        "age": 24,
+        "nat": "France",
+        "club": "RC Valence",
+        "agent": "Apex Football Management",
+        "agent_rep": "Carlos Mendes",
+        "need": "PR-01",
+        "reports": [
+          "SCT-RW-004",
+          "SCT-RW-005",
+          "SCT-RW-006"
+        ],
+        "risk": "RSK-02",
+        "decision": "TDR-2027-002"
+      },
+      {
+        "name": "Jonas Lindqvist",
+        "nickname": null,
+        "age": 23,
+        "nat": "Sweden",
+        "club": "SC Freiburg-Nord",
+        "agent": "Meridian Sports Group",
+        "agent_rep": "Elena Vogt",
+        "need": "PR-02",
+        "reports": [
+          "SCT-CB-007",
+          "SCT-CB-008"
+        ],
+        "risk": null,
+        "decision": "TDR-2027-003"
+      },
+      {
+        "name": "Dario Conti",
+        "nickname": "Il Muro",
+        "age": 28,
+        "nat": "Italy",
+        "club": "Cagliari Marina",
+        "agent": "Kestrel Representation",
+        "agent_rep": "Marco Bellini",
+        "need": "PR-02",
+        "reports": [
+          "SCT-CB-009",
+          "SCT-CB-010"
+        ],
+        "risk": "RSK-03",
+        "decision": "TDR-2027-004"
+      },
+      {
+        "name": "Youssef Benali",
+        "nickname": "Yous",
+        "age": 24,
+        "nat": "Morocco",
+        "club": "RC Valence",
+        "agent": "Meridian Sports Group",
+        "agent_rep": "Elena Vogt",
+        "need": "PR-03",
+        "reports": [
+          "SCT-CM-011",
+          "SCT-CM-012",
+          "SCT-CM-013"
+        ],
+        "risk": "RSK-04",
+        "decision": "TDR-2027-005"
+      },
+      {
+        "name": "Sander Vermeulen",
+        "nickname": null,
+        "age": 23,
+        "nat": "Belgium",
+        "club": "KV Oostende-Zuid",
+        "agent": "Apex Football Management",
+        "agent_rep": "Carlos Mendes",
+        "need": "PR-03",
+        "reports": [
+          "SCT-CM-014",
+          "SCT-CM-015"
+        ],
+        "risk": "RSK-05",
+        "decision": "TDR-2027-006"
+      },
+      {
+        "name": "Kofi Mensah",
+        "nickname": null,
+        "age": 21,
+        "nat": "Ghana",
+        "club": "FC Utrecht-Stad",
+        "agent": "Solstice Athlete Advisory",
+        "agent_rep": "Nadia Okafor",
+        "need": "PR-04",
+        "reports": [
+          "SCT-CF-016",
+          "SCT-CF-017"
+        ],
+        "risk": "RSK-06",
+        "decision": "TDR-2027-007"
+      },
+      {
+        "name": "Rafael Delgado",
+        "nickname": "Rafa",
+        "age": 25,
+        "nat": "Spain",
+        "club": "Atletico Zaragoza",
+        "agent": "Apex Football Management",
+        "agent_rep": "Carlos Mendes",
+        "need": "PR-04",
+        "reports": [
+          "SCT-CF-018"
+        ],
+        "risk": "RSK-07",
+        "decision": "TDR-2027-008"
+      },
+      {
+        "name": "Marek Kowalski",
+        "nickname": null,
+        "age": 24,
+        "nat": "Poland",
+        "club": "SK Slavia Moravia",
+        "agent": "Henrik Lindholm",
+        "agent_rep": null,
+        "need": "PR-05",
+        "reports": [
+          "SCT-DM-019",
+          "SCT-DM-020",
+          "SCT-DM-021"
+        ],
+        "risk": "RSK-08",
+        "decision": "TDR-2027-009"
+      },
+      {
+        "name": "Enzo Pellegrini",
+        "nickname": null,
+        "age": 23,
+        "nat": "Italy",
+        "club": "Cagliari Marina",
+        "agent": "Kestrel Representation",
+        "agent_rep": "Marco Bellini",
+        "need": "PR-05",
+        "reports": [
+          "SCT-DM-022",
+          "SCT-DM-023"
+        ],
+        "risk": null,
+        "decision": "TDR-2027-010"
+      },
+      {
+        "name": "Diogo Ferraz",
+        "nickname": null,
+        "age": 22,
+        "nat": "Portugal",
+        "club": "Vitoria Braga SC",
+        "agent": "Solstice Athlete Advisory",
+        "agent_rep": "Nadia Okafor",
+        "need": "PR-06",
+        "reports": [
+          "SCT-LB-024",
+          "SCT-LB-025"
+        ],
+        "risk": null,
+        "decision": "TDR-2027-011"
+      },
+      {
+        "name": "Tomas Novak",
+        "nickname": null,
+        "age": 25,
+        "nat": "Czechia",
+        "club": "SK Slavia Moravia",
+        "agent": "Henrik Lindholm",
+        "agent_rep": null,
+        "need": "PR-07",
+        "reports": [
+          "SCT-GK-026",
+          "SCT-GK-027"
+        ],
+        "risk": null,
+        "decision": "TDR-2027-012"
+      },
+      {
+        "name": "Nabil Haddad",
+        "nickname": "Nabs",
+        "age": 20,
+        "nat": "Tunisia",
+        "club": "SC Freiburg-Nord",
+        "agent": "Meridian Sports Group",
+        "agent_rep": "Elena Vogt",
+        "need": "PR-08",
+        "reports": [
+          "SCT-AM-028"
+        ],
+        "risk": null,
+        "decision": null
+      },
+      {
+        "name": "Bram van Dijk",
+        "nickname": null,
+        "age": 21,
+        "nat": "Netherlands",
+        "club": "FC Utrecht-Stad",
+        "agent": "Solstice Athlete Advisory",
+        "agent_rep": "Nadia Okafor",
+        "need": "PR-08",
+        "reports": [
+          "SCT-AM-029"
+        ],
+        "risk": null,
+        "decision": null
+      },
+      {
+        "name": "Luka Petrovic",
+        "nickname": null,
+        "age": 22,
+        "nat": "Serbia",
+        "club": "KV Oostende-Zuid",
+        "agent": "Kestrel Representation",
+        "agent_rep": "Marco Bellini",
+        "need": "PR-06",
+        "reports": [
+          "SCT-LB-030"
+        ],
+        "risk": null,
+        "decision": null
+      }
+    ],
+    "squad_needs": [
+      {
+        "id": "PR-01",
+        "role": "Inverted Right Winger (Left-Footed)",
+        "priority": "High",
+        "budget": "EUR 18M",
+        "target_age": "21-24",
+        "status_after_window": "Filled"
+      },
+      {
+        "id": "PR-02",
+        "role": "Ball-Playing Left Center-Back",
+        "priority": "High",
+        "budget": "EUR 22M",
+        "target_age": "21-25",
+        "status_after_window": "Filled"
+      },
+      {
+        "id": "PR-03",
+        "role": "Box-to-Box #8 Midfielder",
+        "priority": "High",
+        "budget": "EUR 20M",
+        "target_age": "21-25",
+        "status_after_window": "Unfilled"
+      },
+      {
+        "id": "PR-04",
+        "role": "Pressing Center Forward",
+        "priority": "High",
+        "budget": "EUR 19M",
+        "target_age": "20-24",
+        "status_after_window": "Filled"
+      },
+      {
+        "id": "PR-05",
+        "role": "Deep-Lying Playmaker (#6)",
+        "priority": "Medium",
+        "budget": "EUR 16M",
+        "target_age": "21-25",
+        "status_after_window": "Unfilled"
+      },
+      {
+        "id": "PR-06",
+        "role": "Overlapping Left-Back",
+        "priority": "Medium",
+        "budget": "EUR 14M",
+        "target_age": "20-24",
+        "status_after_window": "Filled"
+      },
+      {
+        "id": "PR-07",
+        "role": "Sweeper Goalkeeper",
+        "priority": "Medium",
+        "budget": "EUR 10M",
+        "target_age": "22-27",
+        "status_after_window": "Filled"
+      },
+      {
+        "id": "PR-08",
+        "role": "Backup Attacking Midfielder (#10)",
+        "priority": "Low",
+        "budget": "EUR 12M",
+        "target_age": "19-23",
+        "status_after_window": "Unfilled"
+      }
+    ],
+    "risks": [
+      {
+        "id": "RSK-01",
+        "player": "Mateo Alvarez",
+        "category": "Adaptation",
+        "severity": "Low",
+        "summary": "First move outside Iberian Peninsula; limited English proficiency requires structured onboarding and language support."
+      },
+      {
+        "id": "RSK-02",
+        "player": "Lucas Moreau",
+        "category": "Medical",
+        "severity": "High",
+        "summary": "Three Grade-2 right hamstring strains across the past 18 months; MRI shows scar tissue near the biceps femoris junction."
+      },
+      {
+        "id": "RSK-03",
+        "player": "Dario Conti",
+        "category": "Financial",
+        "severity": "High",
+        "summary": "Aged 28 with a EUR 24M asking price from Cagliari Marina, creating severe resale depreciation risk."
+      },
+      {
+        "id": "RSK-04",
+        "player": "Youssef Benali",
+        "category": "Medical & Financial",
+        "severity": "High",
+        "summary": "Chronic left patellar tendinopathy combined with wage expectations of EUR 130,000/week base."
+      },
+      {
+        "id": "RSK-05",
+        "player": "Sander Vermeulen",
+        "category": "Tactical Adaptation",
+        "severity": "Medium",
+        "summary": "Struggles to receive on the half-turn under high pressure; primarily deployed in a low-block 4-4-2."
+      },
+      {
+        "id": "RSK-06",
+        "player": "Kofi Mensah",
+        "category": "Administrative",
+        "severity": "Low",
+        "summary": "Work permit endorsement requires Governing Body Exemption points verification; expected to clear within 14 days."
+      },
+      {
+        "id": "RSK-07",
+        "player": "Rafael Delgado",
+        "category": "Medical",
+        "severity": "High",
+        "summary": "2024 right ACL reconstruction with persistent 11% quadriceps strength asymmetry on isokinetic screening."
+      },
+      {
+        "id": "RSK-08",
+        "player": "Marek Kowalski",
+        "category": "Medical & Financial",
+        "severity": "High",
+        "summary": "Lateral right ankle ligament laxity requiring ongoing taping, alongside camp wage demands of EUR 125,000/week."
+      }
+    ],
+    "decisions": [
+      {
+        "id": "TDR-2027-001",
+        "player": "Mateo Alvarez",
+        "need": "PR-01",
+        "outcome": "Approved",
+        "principles": [
+          "RP-03"
+        ],
+        "date": "2027-06-18",
+        "fee": "EUR 16.5M",
+        "rationale": "Three live scouting reports (SCT-RW-001, SCT-RW-002, SCT-RW-003) confirmed elite pressing intensity and dual-role versatility under RP-03. Minor adaptation risk (RSK-01) is easily mitigated via club relocation staff."
+      },
+      {
+        "id": "TDR-2027-002",
+        "player": "Lucas Moreau",
+        "need": "PR-01",
+        "outcome": "Rejected",
+        "principles": [
+          "RP-02"
+        ],
+        "date": "2027-06-14",
+        "fee": "EUR 19.0M (asked)",
+        "rationale": "Despite strong match ratings across SCT-RW-004, SCT-RW-005, and SCT-RW-006, medical review RSK-02 flagged recurring hamstring injuries and his camp refused an appearance-gated deal, violating RP-02."
+      },
+      {
+        "id": "TDR-2027-003",
+        "player": "Jonas Lindqvist",
+        "need": "PR-02",
+        "outcome": "Approved",
+        "principles": [
+          "RP-01"
+        ],
+        "date": "2027-06-22",
+        "fee": "EUR 18.0M",
+        "rationale": "At age 23 and EUR 18M, Lindqvist fits squarely within the RP-01 age and resale profile with clean medicals and composed left-footed progression in SCT-CB-007 and SCT-CB-008."
+      },
+      {
+        "id": "TDR-2027-004",
+        "player": "Dario Conti",
+        "need": "PR-02",
+        "outcome": "Rejected",
+        "principles": [
+          "RP-01"
+        ],
+        "date": "2027-06-19",
+        "fee": "EUR 24.0M (asked)",
+        "rationale": "At age 28 and EUR 24M, Dario Conti breaches the EUR 20M / age-27 threshold in RP-01, corroborated by financial risk RSK-03."
+      },
+      {
+        "id": "TDR-2027-005",
+        "player": "Youssef Benali",
+        "need": "PR-03",
+        "outcome": "Rejected",
+        "principles": [
+          "RP-02"
+        ],
+        "date": "2027-07-04",
+        "fee": "EUR 18.5M (asked)",
+        "rationale": "Evaluated three times (SCT-CM-011, SCT-CM-012, SCT-CM-013), but RSK-04 identified chronic patellar tendinopathy and EUR 130k/week wage demands\u2014a clear violation of RP-02."
+      },
+      {
+        "id": "TDR-2027-006",
+        "player": "Sander Vermeulen",
+        "need": "PR-03",
+        "outcome": "Rejected",
+        "principles": [
+          "RP-03"
+        ],
+        "date": "2027-07-11",
+        "fee": "EUR 14.0M (asked)",
+        "rationale": "Reports SCT-CM-014 and SCT-CM-015 alongside RSK-05 showed poor press-resistance and limited tactical versatility, failing RP-03."
+      },
+      {
+        "id": "TDR-2027-007",
+        "player": "Kofi Mensah",
+        "need": "PR-04",
+        "outcome": "Approved",
+        "principles": [
+          "RP-01",
+          "RP-03"
+        ],
+        "date": "2027-07-08",
+        "fee": "EUR 15.0M",
+        "rationale": "Age 21 with strong resale upside (RP-01) and relentless front-foot pressing across SCT-CF-016 and SCT-CF-017 (RP-03). Low administrative risk RSK-06 is manageable."
+      },
+      {
+        "id": "TDR-2027-008",
+        "player": "Rafael Delgado",
+        "need": "PR-04",
+        "outcome": "Rejected",
+        "principles": [
+          "RP-02"
+        ],
+        "date": "2027-06-29",
+        "fee": "EUR 17.0M (asked)",
+        "rationale": "Following initial report SCT-CF-018, medical screening RSK-07 revealed unresolved post-ACL strength deficits; rejected immediately under RP-02."
+      },
+      {
+        "id": "TDR-2027-009",
+        "player": "Marek Kowalski",
+        "need": "PR-05",
+        "outcome": "Rejected",
+        "principles": [
+          "RP-02"
+        ],
+        "date": "2027-07-19",
+        "fee": "EUR 15.5M (asked)",
+        "rationale": "Scouted three times (SCT-DM-019, SCT-DM-020, SCT-DM-021), but RSK-08 highlighted ankle instability and EUR 125k/week base wage demands exceeding the RP-02 ceiling."
+      },
+      {
+        "id": "TDR-2027-010",
+        "player": "Enzo Pellegrini",
+        "need": "PR-05",
+        "outcome": "Deferred/Rejected",
+        "principles": [
+          "RP-01"
+        ],
+        "date": "2027-07-26",
+        "fee": "EUR 23.0M (asked)",
+        "rationale": "Cagliari Marina demanded EUR 23M\u2014more than 40% above our internal valuation for PR-05. Deferred/rejected for the summer window under RP-01 valuation discipline."
+      },
+      {
+        "id": "TDR-2027-011",
+        "player": "Diogo Ferraz",
+        "need": "PR-06",
+        "outcome": "Approved",
+        "principles": [
+          "RP-03"
+        ],
+        "date": "2027-07-15",
+        "fee": "EUR 12.5M",
+        "rationale": "SCT-LB-024 and SCT-LB-025 demonstrated ability to both overlap and tuck into a back three, meeting RP-03 cleanly with zero flagged risks."
+      },
+      {
+        "id": "TDR-2027-012",
+        "player": "Tomas Novak",
+        "need": "PR-07",
+        "outcome": "Approved",
+        "principles": [
+          "RP-01"
+        ],
+        "date": "2027-07-21",
+        "fee": "EUR 8.5M",
+        "rationale": "At age 25 and EUR 8.5M, Novak satisfies RP-01 goalkeeper valuation criteria and impressed with distribution in SCT-GK-026 and SCT-GK-027."
+      }
+    ],
+    "principles": [
+      {
+        "id": "RP-01",
+        "title": "Age & Resale Value Cap",
+        "owner": "Director of Football",
+        "effective_date": "2026-09-01",
+        "summary": "Northbridge Athletic FC will not commit a transfer fee exceeding EUR 20M for any outfield player aged 27 or older, nor overpay above our internal valuation ceiling, unless an explicit Board waiver is granted.",
+        "details": "To preserve long-term squad equity, primary transfer expenditure must target players entering or approaching their peak years (ages 20-25) with clear resale upside. For goalkeepers, the age threshold extends to 29. Any transfer where the selling club demands more than 25% above Northbridge Athletic FC's quantitative valuation model must be deferred or rejected under RP-01."
+      },
+      {
+        "id": "RP-02",
+        "title": "Wage Structure & Medical Durability Threshold",
+        "owner": "Chief Medical Officer & Finance Director",
+        "effective_date": "2026-09-01",
+        "summary": "No incoming player may breach the Tier-1 wage ceiling (EUR 110,000/week base) or be signed with an unresolved high-severity soft-tissue, knee, or ankle injury risk without a performance-gated contract.",
+        "details": "Squad harmony and availability are non-negotiable. Candidates flagged with recurring hamstring strains, chronic tendinopathy, prior ACL reconstruction with lingering biomechanical asymmetry, or ankle instability must either accept appearance-based salary structures or be rejected under RP-02. Similarly, agent demands exceeding EUR 110,000/week base automatically trigger rejection under RP-02."
+      },
+      {
+        "id": "RP-03",
+        "title": "Tactical Press-Resistance & Positional Versatility",
+        "owner": "Head Coach & Head of Recruitment",
+        "effective_date": "2026-09-01",
+        "summary": "First-team outfield signings in midfield, wide, and full-back roles must demonstrate proven high-pressing work rate and adaptability across at least two tactical shapes.",
+        "details": "Northbridge Athletic FC plays an aggressive 4-3-3 transitioning into a 3-2-5 in possession. Outfield targets must sustain high-intensity defensive actions per 90 minutes and handle tight-space build-up under pressure. Players who thrive only in low-block systems or cannot invert/overlap as required fail RP-03."
+      }
+    ]
+  }
+}

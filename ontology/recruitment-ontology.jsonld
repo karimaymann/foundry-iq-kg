@@ -1,0 +1,147 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://schema.search.azure.com/entities#Player",
+      "@type": "owl:Class",
+      "rdfs:comment": "A professional footballer the club scouts or signs. Use the player's full name; resolve nicknames and short names to the full name."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#Club",
+      "@type": "owl:Class",
+      "rdfs:comment": "A football club a player currently plays for. Not our own club unless the player is already in our squad."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#Agent",
+      "@type": "owl:Class",
+      "rdfs:comment": "A player's representative or agency. Use the agency name when given, otherwise the agent's full name."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#ScoutingReport",
+      "@type": "owl:Class",
+      "rdfs:comment": "A scouting report on one player from one match. Identify it by its document ID, e.g. SCT-RW-001."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#SquadNeed",
+      "@type": "owl:Class",
+      "rdfs:comment": "A profile of a player the squad needs. Identify it by its ID, e.g. PR-07."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#TransferDecision",
+      "@type": "owl:Class",
+      "rdfs:comment": "A formal decision to sign or not sign a player. Identify it by its ID, e.g. TDR-2027-003."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#Principle",
+      "@type": "owl:Class",
+      "rdfs:comment": "A club recruitment rule. Identify it by its ID, e.g. RP-02."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#Risk",
+      "@type": "owl:Class",
+      "rdfs:comment": "A specific injury, financial or adaptation risk. Identify it by its ID, e.g. RSK-01."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#playsFor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#Player"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#Club"
+      },
+      "rdfs:comment": "The player is currently registered with the club."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#representedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#Player"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#Agent"
+      },
+      "rdfs:comment": "The agent or agency represents the player."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#assesses",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#ScoutingReport"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#Player"
+      },
+      "rdfs:comment": "The report evaluates this player."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#candidateFor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#Player"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#SquadNeed"
+      },
+      "rdfs:comment": "A document states the player matches or is considered for this squad need."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#approvesSigningOf",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#TransferDecision"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#Player"
+      },
+      "rdfs:comment": "The decision approves signing the player."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#rejectsSigningOf",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#TransferDecision"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#Player"
+      },
+      "rdfs:comment": "The decision rejects or defers signing the player."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#addressesNeed",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#TransferDecision"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#SquadNeed"
+      },
+      "rdfs:comment": "The decision is made to fill this squad need."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#citesPrinciple",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#TransferDecision"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#Principle"
+      },
+      "rdfs:comment": "The decision explicitly references this principle as a reason."
+    },
+    {
+      "@id": "https://schema.search.azure.com/entities#flagsRisk",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "https://schema.search.azure.com/entities#Risk"
+      },
+      "rdfs:range": {
+        "@id": "https://schema.search.azure.com/entities#Player"
+      },
+      "rdfs:comment": "The risk applies to this player."
+    }
+  ]
+}
